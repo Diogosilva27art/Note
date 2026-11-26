@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<!-- Configuração dos caracteres para apresentar corretamente os acentos e símbolos -->
+<meta charset="UTF-8">
+
+<!-- Adaptação da página a diferentes tamanhos de ecrã -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Título apresentado no separador do navegador -->
+<title>note! |Tudo para o teu dia</title>
+
+<!-- Ligação ao ficheiro CSS responsável pelo design do website -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 1. CABEÇALHO -->
+<!-- O header apresenta a identidade da marca e a navegação principal.
+A utilização de elementos semânticos permite organizar melhor
+o conteúdo e facilita a interpretação da página pelo navegador. -->
+
+<header class="cabecalho">
+
+<!-- A navegação contém o logótipo, os links para as secções
+e o botão que controla a iluminação do website. -->
+
+<nav class="navegacao" aria-label="Navegação principal">
+
+    <!-- O logótipo funciona como um link para a secção inicial -->
+    <a href="#inicio" class="logo">
+        <img src="Imagens/Note.png" alt="Logótipo note!" class="logo-note">
+    </a>
+
+<!-- Menu de navegação organizado através de uma lista.
+Cada link utiliza o identificador de uma secção da página,
+permitindo ao utilizador deslocar-se diretamente até ela. -->
+
+<ul class="menu">
+<li><a href="#inicio">Início</a></li>
+<li><a href="#categorias">Categorias</a></li>
+<li><a href="#destaques">Destaques</a></li>
+<li><a href="#promocao">Promoções</a></li>
+</ul>
+
+<!-- Botão de iluminação.
+O identificador botao-luz permite selecionar o elemento
+através do JavaScript.
+O aria-pressed indica se a iluminação está ligada
+ou desligada, facilitando a utilização com tecnologias de apoio. -->
+
+<button id="botao-luz" class="botao-tema" type="button" aria-pressed="false">
+<span class="icone-luz" aria-hidden="true">💡</span>
+<span id="texto-luz">Ligar luz</span>
+</button>
+
+</nav>
+</header>
+
+<!-- 2. CONTEÚDO PRINCIPAL -->
+<!-- O elemento main reúne as secções principais do website.
+Esta estrutura permite separar o conteúdo do cabeçalho
+e do rodapé. -->
+
+<main>
+
+<!-- 3. SECÇÃO INICIAL -->
+<!-- A secção hero apresenta a mensagem principal da marca.
+O conteúdo está dividido entre texto e imagem decorativa.
+O Flexbox permite organizar estes elementos lado a lado.
+O candeeiro funciona como elemento visual e interativo. -->
+
+<section id="inicio" class="hero">
+
+<!-- Conteúdo textual da apresentação inicial. -->
+
+<div class="hero-conteudo">
+
+<!-- Pequena identificação das áreas principais da loja. -->
+
+<p class="hero-etiqueta">LIVROS · ESCOLA · BRINQUEDOS</p>
+
+<!-- Título principal da página.
+O span permite destacar a palavra dia
+através da cor laranja definida no CSS. -->
+
+<h1>Tudo para o<br>teu <span class="texto-destaque">dia.</span></h1>
+
+<!-- Descrição da marca e dos produtos disponíveis. -->
+
+<p class="hero-descricao">
+Descobre livros, material escolar e brinquedos
+para todas as idades.
+</p>
+
+<!-- Botão que encaminha o utilizador para a secção de categorias.
+O href utiliza o identificador categorias para navegar
+dentro da mesma página. -->
+
+<a href="#categorias" class="botao-principal">Explorar categorias</a>
+
+</div>
+
+<!-- 4. IMAGEM DECORATIVA -->
+<!-- A imagem apresenta uma composição de produtos relacionados
+com as principais áreas da loja.
+O contentor hero-visual permite controlar a posição
+e o tamanho da imagem em diferentes ecrãs.
+A imagem deve ter fundo transparente para se integrar
+no fundo bege-rosado da secção inicial. -->
+
+<div class="hero-visual">
+<img src="Imagens/urso-livros.png" class="imagem-hero" alt="Urso de peluche, livros e lápis de cor">
+</div>
+
+<!-- 5. CANDEEIRO -->
+<!-- O candeeiro é construído através de elementos div.
+Cada elemento representa uma parte diferente do objeto.
+O CSS define as formas, as cores e os efeitos de iluminação.
+O aria-hidden evita que os elementos decorativos
+sejam anunciados pelos leitores de ecrã. -->
+
+<div class="candeeiro" aria-hidden="true">
+
+<!-- Fio que suspende o candeeiro. -->
+<div class="fio"></div>
+
+<!-- Estrutura exterior do candeeiro. -->
+<div class="abatjour"></div>
+
+<!-- Lâmpada que muda de cor quando é ligada. -->
+<div class="lampada"></div>
+
+<!-- Área responsável pelo efeito de luz projetada. -->
+<div class="feixe-luz"></div>
+
+</div>
+
+</section>
+
+<!-- 6. CATEGORIAS -->
+<!-- Esta secção apresenta as principais categorias da loja.
+Cada categoria é representada por um cartão com imagem,
+título, descrição e link.
+O CSS utiliza Flexbox para organizar os cartões
+e criar o efeito de expansão ao passar o rato. -->
+
+<section id="categorias" class="categorias">
+
+<!-- Cabeçalho da secção. -->
+
+<div class="secao-cabecalho">
+<h2>Descobre o universo note!</h2>
+<p>Tudo o que precisas, num só lugar.</p>
+</div>
+
+<!-- Contentor que reúne os três cartões das categorias. -->
+
+<div class="categorias-grid">
+
+<!-- CATEGORIA LIVROS -->
+<!-- O cartão utiliza um link para permitir a interação.
+A imagem identifica visualmente a categoria
+e o texto apresenta uma pequena descrição. -->
+
+<a href="#destaques" class="categoria-card">
+
+<div class="categoria-imagem">
+<img src="Imagens/Livros.jpeg" alt="Livros disponíveis na note!">
+</div>
+
+<div class="categoria-conteudo">
+<h3>Livros</h3>
+<p>Histórias que inspiram.</p>
+<span class="categoria-link">Descobrir →</span>
+</div>
+
+</a>
+
+<!-- CATEGORIA ESCOLA E ESCRITÓRIO -->
+<!-- Apresenta produtos relacionados com material escolar,
+organização e artigos de escritório. -->
+
+<a href="#destaques" class="categoria-card">
+
+<div class="categoria-imagem">
+<img src="Imagens/Escola.jpeg" alt="Material escolar e de escritório">
+</div>
+
+<div class="categoria-conteudo">
+<h3>Escola e Escritório</h3>
+<p>Material para todas as ideias.</p>
+<span class="categoria-link">Descobrir →</span>
+</div>
+
+</a>
+
+<!-- CATEGORIA BRINQUEDOS -->
+<!-- Apresenta a área de brinquedos da loja.
+O link permite navegar até à campanha promocional. -->
+
+<a href="#promocao" class="categoria-card">
+
+<div class="categoria-imagem">
+<img src="Imagens/Brinquedos.jpeg" alt="Brinquedos para diferentes idades">
+</div>
+
+<div class="categoria-conteudo">
+<h3>Brinquedos</h3>
+<p>Descobre um mundo de diversão.</p>
+<span class="categoria-link">Descobrir →</span>
+</div>
+
+</a>
+
+</div>
+</section>
+
+<!-- 7. DESTAQUES DA SEMANA -->
+<!-- Esta secção apresenta uma seleção de produtos.
+O elemento article é utilizado para representar
+cada produto de forma independente.
+O CSS Grid organiza os cartões em três colunas
+e adapta a disposição a diferentes tamanhos de ecrã. -->
+
+<section id="destaques" class="destaques">
+
+<!-- Título e descrição da secção. -->
+
+<div class="secao-cabecalho">
+<h2>Destaques da semana</h2>
+<p>Uma seleção especial para ti.</p>
+</div>
+
+<!-- Contentor dos produtos organizado com CSS Grid. -->
+
+<div class="produtos-grid">
+
+<!-- PRODUTO 1 -->
+<!-- Cada produto contém uma imagem, um nome
+e os valores correspondentes ao preço atual
+e ao preço anterior. -->
+
+<article class="produto-card">
+
+<div class="produto-imagem">
+<img src="Imagens/Marcadores.jpeg" alt="Conjunto de marcadores pastel" loading="lazy">
+</div>
+
+<div class="produto-conteudo">
+<h3>Marcadores pastel</h3>
+
+<!-- O elemento del identifica o preço anterior,
+apresentando o valor riscado no navegador. -->
+
+<div class="produto-precos">
+<span class="preco-atual">5,99 €</span>
+<del class="preco-antigo">7,99 €</del>
+</div>
+
+</div>
+</article>
+
+<!-- PRODUTO 2 -->
+<!-- O segundo cartão utiliza a mesma estrutura
+para manter uma apresentação visual consistente. -->
+
+<article class="produto-card">
+
+<div class="produto-imagem">
+<img src="Imagens/Caderno.jpeg" alt="Caderno A5" loading="lazy">
+</div>
+
+<div class="produto-conteudo">
+<h3>Caderno A5</h3>
+
+<div class="produto-precos">
+<span class="preco-atual">3,99 €</span>
+<del class="preco-antigo">4,99 €</del>
+</div>
+
+</div>
+</article>
+
+<!-- PRODUTO 3 -->
+<!-- O terceiro produto completa a grelha
+de destaques apresentada na página. -->
+
+<article class="produto-card">
+
+<div class="produto-imagem">
+<img src="Imagens/Puzzle.jpeg" alt="Puzzle infantil" loading="lazy">
+</div>
+
+<div class="produto-conteudo">
+<h3>Puzzle infantil</h3>
+
+<div class="produto-precos">
+<span class="preco-atual">6,99 €</span>
+<del class="preco-antigo">9,99 €</del>
+</div>
+
+</div>
+</article>
+
+</div>
+
+<!-- Informação sobre a utilização académica
+dos produtos e dos preços apresentados. -->
+
+<p class="nota-academica">
+Produtos e preços ilustrativos para fins académicos.
+</p>
+
+</section>
+
+<!-- 8. CAMPANHA PROMOCIONAL -->
+<!-- Esta secção apresenta uma campanha em destaque.
+O conteúdo está dividido em duas áreas:
+uma com a informação da promoção e outra
+com um círculo que apresenta o desconto.
+O Flexbox permite organizar estas áreas horizontalmente. -->
+
+<section id="promocao" class="promocao">
+
+<!-- Área de texto da campanha. -->
+
+<div class="promocao-conteudo">
+
+<!-- Identificação da campanha. -->
+
+<p class="promocao-etiqueta">CAMPANHA ESPECIAL</p>
+
+<!-- Título principal da promoção. -->
+
+<h2>A diversão começa aqui!</h2>
+
+<!-- Descrição do desconto apresentado. -->
+
+<p>
+Aproveita uma campanha especial de 10%
+de desconto em brinquedos selecionados.
+</p>
+
+<!-- Botão que encaminha para as categorias. -->
+
+<a href="#categorias" class="botao-promocao">Explorar categorias</a>
+
+<!-- Informação adicional sobre a campanha. -->
+
+<small>
+Campanha ilustrativa criada para fins académicos.
+</small>
+
+</div>
+
+<!-- Círculo de destaque da promoção.
+O CSS cria a forma circular, define a cor laranja
+e aplica um pequeno efeito de rotação. -->
+
+<div class="promocao-destaque" aria-label="10 por cento de desconto">
+<span>-10%</span>
+<p>DESCONTO</p>
+</div>
+
+</section>
+
+</main>
+
+<!-- 9. RODAPÉ -->
+<!-- O footer apresenta as informações finais do website.
+Inclui a identificação da marca e a indicação
+de que se trata de um projeto académico. -->
+
+<footer class="rodape">
+
+<div class="footer-conteudo">
+
+<p>note! — Inspira o teu dia.</p>
+
+<p>Projeto académico de redesign — Website não oficial.</p>
+
+<p>Desenvolvido por Diogo Silva.</p>
+
+</div>
+
+</footer>
+
+<!-- 10. JAVASCRIPT - INTERAÇÃO DO CANDEEIRO -->
+<!-- O JavaScript controla o botão de iluminação.
+Quando o utilizador clica no botão, a classe luz-ligada
+é adicionada ou retirada do body.
+O CSS utiliza esta classe para definir as cores
+da página e os efeitos visuais do candeeiro. -->
+
+<script>
+
+/* Seleção dos elementos HTML através dos seus identificadores.
+O getElementById permite aceder ao botão
+e ao texto apresentado dentro dele. */
+
+const botaoLuz = document.getElementById("botao-luz");
+const textoLuz = document.getElementById("texto-luz");
+
+/* O addEventListener identifica o clique no botão
+e executa a função responsável pela iluminação. */
+
+botaoLuz.addEventListener("click", function () {
+
+/* O classList.toggle adiciona a classe luz-ligada
+quando esta não existe e retira-a quando já está ativa. */
+
+document.body.classList.toggle("luz-ligada");
+
+/* O classList.contains verifica se o body
+tem a classe luz-ligada.
+O resultado é guardado na variável ligada,
+que pode ter o valor true ou false. */
+
+const ligada = document.body.classList.contains("luz-ligada");
+
+/* O texto do botão acompanha o estado da iluminação.
+Quando a luz está ligada, apresenta Desligar luz.
+Quando está desligada, apresenta Ligar luz. */
+
+textoLuz.textContent = ligada ? "Desligar luz" : "Ligar luz";
+
+/* O atributo aria-pressed indica o estado do botão
+para melhorar a acessibilidade da interação. */
+
+botaoLuz.setAttribute("aria-pressed", String(ligada));
+
+});
+
+</script>
+
+</body>
+</html>

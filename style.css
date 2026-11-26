@@ -1,0 +1,1221 @@
+
+/* ==========================================
+WEBSITE NOTE!
+PROJETO DE REDESIGN
+========================================== */
+
+/* 1. VARIÁVEIS CSS */
+
+/* As variáveis CSS guardam as cores principais
+do website e permitem utilizá-las em várias secções.
+A cor laranja é utilizada para destacar os botões,
+os links e outros elementos importantes.
+As cores do fundo e do texto são alteradas
+quando o utilizador liga ou desliga a iluminação. */
+
+:root {
+--cor-fundo: #191919;
+--cor-superficie: #242424;
+--cor-texto: #f5f5f5;
+--cor-secundaria: #bdbdbd;
+--cor-destaque: #eb5732;
+--cor-destaque-hover: #c94423;
+--cor-contorno: #3d3d3d;
+--cor-cartao: #292929;
+--cor-promocao: #332720;
+--cor-sombra: rgba(0, 0, 0, 0.25);
+--cor-hero-inicio: #bbaaa7;
+--cor-hero-meio: #d0bcb5;
+--cor-hero-fim: #b99a8e;
+}
+
+/* 2. MODO CLARO */
+
+/* O website apresenta dois modos de iluminação.
+A classe luz-ligada define as cores utilizadas
+quando o candeeiro está aceso.
+O JavaScript controla esta classe através
+do botão de ligar e desligar a luz.
+O fundo da secção inicial também fica mais claro,
+simulando a iluminação do espaço. */
+
+body.luz-ligada {
+--cor-fundo: #ffffff;
+--cor-superficie: #ffffff;
+--cor-texto: #252525;
+--cor-secundaria: #666666;
+--cor-contorno: #e5e5e5;
+--cor-cartao: #f5f5f5;
+--cor-promocao: #fff0e9;
+--cor-sombra: rgba(0, 0, 0, 0.08);
+--cor-hero-inicio: #e8d9d5;
+--cor-hero-meio: #f8e5dd;
+--cor-hero-fim: #e5c3b5;
+}
+
+/* 3. CONFIGURAÇÕES GERAIS */
+
+/* O box-sizing faz com que o padding e as bordas
+sejam incluídos no tamanho total dos elementos.
+Isto facilita o controlo das dimensões do layout. */
+
+* {
+box-sizing: border-box;
+}
+
+/* O scroll-behavior permite uma deslocação suave
+quando o utilizador clica nos links do menu
+para navegar entre as secções da página. */
+
+html {
+scroll-behavior: smooth;
+}
+
+/* O body define a aparência geral do website.
+A fonte Arial garante uma leitura simples.
+As cores são aplicadas através das variáveis CSS.
+A propriedade transition permite uma mudança
+suave entre o modo claro e o modo escuro. */
+
+body {
+margin: 0;
+font-family: Arial, Helvetica, sans-serif;
+background-color: var(--cor-fundo);
+color: var(--cor-texto);
+line-height: 1.6;
+transition: background-color 0.7s ease-in-out, color 0.5s ease;
+}
+
+/* As imagens adaptam-se ao espaço disponível
+sem ultrapassarem a largura do elemento
+onde estão inseridas. */
+
+img {
+display: block;
+max-width: 100%;
+}
+
+/* 4. CABEÇALHO */
+
+/* O cabeçalho contém o logótipo, os links
+de navegação e o botão de iluminação.
+A linha inferior separa visualmente
+o cabeçalho do restante conteúdo. */
+
+.cabecalho {
+background-color: var(--cor-superficie);
+border-bottom: 1px solid var(--cor-contorno);
+transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+/* O Flexbox organiza os elementos do cabeçalho
+na horizontal.
+O justify-content: space-between distribui
+o espaço entre o logótipo, o menu e o botão.
+O align-items: center mantém tudo alinhado
+verticalmente. */
+
+.navegacao {
+width: min(92%, 1280px);
+margin: auto;
+padding: 18px 0;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 25px;
+}
+
+/* O logótipo utiliza a cor laranja da marca.
+O peso da letra e o tamanho permitem
+dar destaque ao nome note!. */
+
+.logo {
+color: var(--cor-destaque);
+font-size: 30px;
+font-weight: 800;
+letter-spacing: -1px;
+text-decoration: none;
+}
+
+/* Os links do menu são organizados
+horizontalmente através do Flexbox.
+O list-style: none retira os marcadores
+da lista e o gap define o espaço
+entre cada opção. */
+
+.menu {
+display: flex;
+align-items: center;
+gap: 28px;
+list-style: none;
+margin: 0;
+padding: 0;
+}
+
+/* Os links utilizam a cor principal do texto.
+A transição permite que a mudança de cor
+aconteça de forma suave. */
+
+.menu a {
+color: var(--cor-texto);
+font-size: 14px;
+text-decoration: none;
+transition: color 0.3s ease;
+}
+
+/* Quando o rato passa sobre um link,
+a cor muda para laranja, indicando
+que o elemento pode ser selecionado. */
+
+.menu a:hover {
+color: var(--cor-destaque);
+}
+
+/* 5. BOTÃO DE ILUMINAÇÃO */
+
+/* O botão permite ligar e desligar o candeeiro.
+O Flexbox mantém o ícone e o texto alinhados.
+A borda laranja destaca a funcionalidade
+sem ocupar demasiado espaço no cabeçalho. */
+
+.botao-tema {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+padding: 10px 18px;
+background-color: var(--cor-superficie);
+color: var(--cor-texto);
+border: 1px solid var(--cor-destaque);
+border-radius: 30px;
+font-family: inherit;
+font-size: 14px;
+font-weight: bold;
+cursor: pointer;
+transition: background-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+/* O efeito hover desloca ligeiramente
+o botão para cima e altera o fundo.
+Este comportamento dá uma resposta visual
+quando o utilizador passa o rato. */
+
+.botao-tema:hover {
+transform: translateY(-2px);
+background-color: var(--cor-promocao);
+}
+
+/* Define o tamanho do ícone da lâmpada
+apresentado dentro do botão. */
+
+.icone-luz {
+font-size: 20px;
+}
+
+/* 6. SECÇÃO INICIAL */
+
+/* A secção hero apresenta a mensagem principal
+do website, a imagem dos produtos e o candeeiro.
+O Flexbox organiza o texto e a imagem lado a lado.
+O gradiente utiliza tons bege e rosados,
+criando uma apresentação visual acolhedora.
+A posição relative permite colocar o candeeiro
+sobre a composição de produtos.
+O overflow impede que a imagem e a iluminação
+ultrapassem os limites desta secção. */
+
+.hero {
+position: relative;
+width: 100%;
+min-height: 470px;
+margin: 0;
+padding: 65px max(4%, calc((100% - 1280px) / 2)) 0;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 30px;
+overflow: hidden;
+isolation: isolate;
+background: linear-gradient(115deg, var(--cor-hero-inicio) 0%, var(--cor-hero-meio) 55%, var(--cor-hero-fim) 100%);
+color: #242020;
+transition: background 0.7s ease;
+}
+
+/* O conteúdo principal ocupa a parte esquerda.
+O flex permite distribuir o espaço disponível
+entre o texto e a imagem.
+O z-index mantém o texto acima
+dos elementos decorativos. */
+
+.hero-conteudo {
+position: relative;
+flex: 1;
+min-width: 0;
+max-width: 490px;
+padding-bottom: 65px;
+z-index: 3;
+}
+
+/* Pequena etiqueta que identifica
+as principais áreas da loja.
+O espaçamento entre letras permite
+distinguir este texto do título. */
+
+.hero-etiqueta {
+color: #b94024;
+font-size: 12px;
+font-weight: bold;
+letter-spacing: 2px;
+margin: 0 0 10px;
+}
+
+/* O título principal utiliza um tamanho
+de letra maior para criar destaque.
+A função clamp adapta o tamanho do texto
+à largura do ecrã, mantendo limites
+mínimos e máximos. */
+
+.hero h1 {
+font-size: clamp(42px, 5vw, 68px);
+font-weight: 800;
+line-height: 1.05;
+letter-spacing: -2px;
+margin: 12px 0 18px;
+}
+
+/* A palavra destacada utiliza a cor laranja
+para reforçar a identidade visual da marca. */
+
+.texto-destaque {
+color: var(--cor-destaque);
+}
+
+/* A descrição utiliza uma cor escura
+para garantir uma boa leitura sobre
+o fundo bege-rosado da secção inicial. */
+
+.hero-descricao {
+max-width: 340px;
+color: #554d4a;
+font-size: 16px;
+margin: 0 0 26px;
+}
+
+/* 7. IMAGEM DA SECÇÃO INICIAL */
+
+/* O contentor hero-visual posiciona a imagem
+à direita do conteúdo textual.
+O align-self permite alinhar a composição
+com a parte inferior da secção inicial.
+O z-index coloca a imagem abaixo
+da estrutura do candeeiro. */
+
+.hero-visual {
+position: relative;
+flex: 1;
+min-width: 0;
+max-width: 650px;
+align-self: flex-end;
+z-index: 2;
+}
+
+/* A imagem apresenta livros, lápis
+e um urso de peluche.
+A largura de 100% adapta a imagem
+ao espaço disponível no contentor.
+O object-fit mantém as proporções originais.
+O fundo transparente permite que a imagem
+se integre no gradiente da secção inicial. */
+
+.imagem-hero {
+display: block;
+width: 100%;
+height: auto;
+object-fit: contain;
+object-position: bottom center;
+}
+
+/* 8. BOTÕES PRINCIPAIS */
+
+/* Os botões principais utilizam o laranja
+como cor de destaque.
+O padding cria espaço à volta do texto
+e o border-radius arredonda os cantos. */
+
+.botao-principal,
+.botao-promocao {
+display: inline-block;
+padding: 12px 24px;
+background-color: var(--cor-destaque);
+color: #ffffff;
+border-radius: 8px;
+font-size: 14px;
+font-weight: bold;
+text-decoration: none;
+transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Ao passar o rato, o botão fica
+ligeiramente mais escuro e sobe alguns píxeis.
+A transição torna o movimento mais suave. */
+
+.botao-principal:hover,
+.botao-promocao:hover {
+background-color: var(--cor-destaque-hover);
+transform: translateY(-3px);
+}
+
+/* 9. CANDEEIRO */
+
+/* O candeeiro é construído com elementos HTML
+e propriedades CSS, sem utilizar imagens.
+Cada elemento representa uma parte do objeto,
+como o fio, a estrutura e a lâmpada.
+A posição absolute permite colocá-lo
+sobre a composição de produtos.
+O pointer-events impede que os elementos
+decorativos bloqueiem os cliques na página. */
+
+.candeeiro {
+position: absolute;
+top: 0;
+right: 17%;
+width: 180px;
+height: 180px;
+z-index: 4;
+pointer-events: none;
+}
+
+/* O fio é representado por um retângulo
+estreito e comprido.
+A sua posição permite ligar visualmente
+o topo da página à estrutura do candeeiro. */
+
+.fio {
+position: absolute;
+top: 0;
+left: 89px;
+width: 3px;
+height: 80px;
+background-color: #777777;
+}
+
+/* A estrutura do candeeiro utiliza
+um gradiente para criar profundidade.
+A propriedade clip-path define uma forma
+semelhante a um abat-jour.
+O drop-shadow acrescenta uma pequena sombra
+para dar mais volume ao objeto. */
+
+.abatjour {
+position: absolute;
+top: 75px;
+left: 20px;
+width: 140px;
+height: 70px;
+background: linear-gradient(135deg, #3d3d3d, #171717);
+clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.2));
+}
+
+/* A lâmpada é representada por um círculo.
+O border-radius: 50% cria a forma arredondada.
+A cor cinzenta representa o estado desligado
+e a transição controla a mudança de iluminação. */
+
+.lampada {
+position: absolute;
+top: 138px;
+left: 78px;
+width: 24px;
+height: 24px;
+border-radius: 50%;
+background-color: #555555;
+transition: background-color 0.5s ease, box-shadow 0.6s ease;
+}
+
+/* O feixe de luz utiliza um gradiente radial
+com diferentes níveis de transparência.
+A iluminação é mais intensa junto à lâmpada
+e vai desaparecendo gradualmente.
+A opacidade inicial é zero porque
+o candeeiro começa desligado. */
+
+.feixe-luz {
+position: absolute;
+top: 145px;
+left: -170px;
+width: 520px;
+height: 350px;
+background: radial-gradient(ellipse at 50% 0%, rgba(255, 202, 99, 0.42) 0%, rgba(255, 202, 99, 0.18) 35%, rgba(255, 202, 99, 0.04) 65%, transparent 80%);
+opacity: 0;
+transform: scale(0.8);
+transform-origin: top center;
+transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+/* 10. ILUMINAÇÃO DO CANDEEIRO */
+
+/* A classe luz-ligada é aplicada ao body
+através da interação do botão.
+A lâmpada passa a ter uma cor amarela
+e o box-shadow cria um brilho à sua volta,
+simulando uma lâmpada acesa. */
+
+body.luz-ligada .lampada {
+background-color: #ffe19a;
+box-shadow: 0 0 15px 5px rgba(255, 206, 100, 0.7), 0 0 35px 15px rgba(255, 206, 100, 0.3);
+}
+
+/* O feixe de luz fica visível quando
+o candeeiro está ligado.
+A alteração da opacidade e da escala
+cria uma iluminação progressiva
+sobre a composição dos produtos. */
+
+body.luz-ligada .feixe-luz {
+opacity: 1;
+transform: scale(1);
+}
+
+/* 11. SECÇÕES DE CONTEÚDO */
+
+/* As secções de categorias e destaques
+utilizam a mesma largura máxima.
+Isto mantém o alinhamento do conteúdo
+e cria uma estrutura visual consistente. */
+
+.categorias,
+.destaques {
+width: min(92%, 1280px);
+margin: 0 auto;
+padding: 35px 0 45px;
+}
+
+/* Define o espaço entre o cabeçalho
+de cada secção e o conteúdo apresentado. */
+
+.secao-cabecalho {
+margin-bottom: 25px;
+}
+
+/* Os títulos das secções utilizam clamp
+para adaptar o tamanho da letra
+a diferentes resoluções de ecrã. */
+
+.secao-cabecalho h2 {
+font-size: clamp(26px, 2.6vw, 34px);
+line-height: 1.2;
+margin: 0 0 7px;
+}
+
+/* As descrições utilizam uma cor secundária
+e um tamanho de letra mais pequeno
+para manter a hierarquia visual. */
+
+.secao-cabecalho p {
+color: var(--cor-secundaria);
+font-size: 14px;
+margin: 0;
+}
+
+/* 12. CATEGORIAS */
+
+/* O Flexbox organiza as três categorias
+horizontalmente.
+O gap cria um espaço uniforme entre os cartões
+e o align-items: stretch permite
+que tenham a mesma altura. */
+
+.categorias-grid {
+display: flex;
+align-items: stretch;
+gap: 18px;
+}
+
+/* Cada cartão utiliza flex: 1 para ocupar
+uma parte igual do espaço disponível.
+O overflow: hidden mantém as imagens
+dentro dos cantos arredondados.
+As transições permitem criar uma interação
+suave quando o rato passa sobre o cartão. */
+
+.categoria-card {
+flex: 1;
+min-width: 0;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+background-color: var(--cor-superficie);
+border: 1px solid var(--cor-contorno);
+border-radius: 16px;
+color: var(--cor-texto);
+text-decoration: none;
+transition: flex 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.5s ease;
+}
+
+/* Quando o rato passa sobre uma categoria,
+o cartão aumenta de largura através do flex.
+A borda laranja e a sombra destacam
+a categoria selecionada. */
+
+.categoria-card:hover,
+.categoria-card:focus-visible {
+flex: 2.2;
+border-color: var(--cor-destaque);
+box-shadow: 0 12px 28px var(--cor-sombra);
+}
+
+/* A área das imagens mantém uma altura fixa.
+O overflow impede que a imagem ultrapasse
+os limites do cartão durante o efeito de zoom. */
+
+.categoria-imagem {
+width: 100%;
+height: 230px;
+flex-shrink: 0;
+overflow: hidden;
+background-color: var(--cor-cartao);
+}
+
+/* O object-fit: cover faz com que a imagem
+preencha toda a área disponível.
+A imagem pode ser cortada ligeiramente
+para manter as proporções do cartão. */
+
+.categoria-imagem img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center;
+transition: transform 0.5s ease;
+}
+
+/* A imagem aumenta ligeiramente de tamanho
+quando o utilizador passa o rato
+sobre a categoria. */
+
+.categoria-card:hover .categoria-imagem img {
+transform: scale(1.05);
+}
+
+/* O conteúdo dos cartões utiliza Flexbox
+na direção vertical.
+Isto permite organizar o título, a descrição
+e o link de forma consistente. */
+
+.categoria-conteudo {
+flex: 1;
+min-height: 130px;
+padding: 18px 22px;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+background-color: var(--cor-superficie);
+transition: background-color 0.5s ease;
+}
+
+/* O título identifica cada categoria
+e utiliza um tamanho de letra superior
+ao da descrição. */
+
+.categoria-conteudo h3 {
+font-size: 21px;
+line-height: 1.3;
+margin: 0 0 5px;
+}
+
+/* A descrição apresenta uma pequena informação
+sobre o conteúdo da categoria. */
+
+.categoria-conteudo p {
+color: var(--cor-secundaria);
+font-size: 14px;
+margin: 0;
+}
+
+/* O link de descoberta fica inicialmente
+escondido através da opacidade.
+O translateY posiciona o texto ligeiramente
+mais abaixo para criar uma animação de entrada. */
+
+.categoria-link {
+margin-top: auto;
+padding-top: 8px;
+color: var(--cor-destaque);
+font-size: 14px;
+font-weight: bold;
+opacity: 0;
+transform: translateY(8px);
+transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* O link aparece quando o cartão está
+selecionado com o rato ou com o teclado.
+A opacidade passa para 1 e o texto
+regressa à sua posição normal. */
+
+.categoria-card:hover .categoria-link,
+.categoria-card:focus-visible .categoria-link {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* 13. DESTAQUES DA SEMANA */
+
+/* O CSS Grid organiza os produtos
+em três colunas com a mesma largura.
+A função repeat evita repetir manualmente
+a definição de cada coluna. */
+
+.produtos-grid {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 24px;
+}
+
+/* Cada produto ocupa o espaço
+definido pela grelha. */
+
+.produto-card {
+min-width: 0;
+}
+
+/* A área da imagem apresenta um fundo
+que acompanha o modo de iluminação.
+O border-radius cria cantos arredondados
+e o overflow controla o efeito de zoom. */
+
+.produto-imagem {
+width: 100%;
+height: 240px;
+overflow: hidden;
+background-color: var(--cor-cartao);
+border-radius: 14px;
+transition: background-color 0.5s ease;
+}
+
+/* O object-fit: contain apresenta
+a imagem completa dentro do cartão,
+sem cortar o produto. */
+
+.produto-imagem img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+object-position: center;
+transition: transform 0.4s ease;
+}
+
+/* O efeito hover aumenta ligeiramente
+a imagem para dar destaque ao produto. */
+
+.produto-card:hover .produto-imagem img {
+transform: scale(1.04);
+}
+
+/* Define o espaço entre a imagem
+e as informações do produto. */
+
+.produto-conteudo {
+padding: 14px 2px;
+}
+
+/* O nome do produto utiliza um tamanho
+de letra intermédio para facilitar a leitura. */
+
+.produto-conteudo h3 {
+font-size: 16px;
+font-weight: 600;
+margin: 0 0 7px;
+}
+
+/* O Flexbox apresenta o preço atual
+e o preço anterior na mesma linha.
+O gap cria uma separação entre os valores. */
+
+.produto-precos {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+/* O preço atual utiliza a cor laranja
+para destacar o valor do produto. */
+
+.preco-atual {
+color: var(--cor-destaque);
+font-size: 17px;
+font-weight: bold;
+}
+
+/* O preço anterior utiliza uma cor
+mais discreta e aparece riscado
+através do elemento HTML del. */
+
+.preco-antigo {
+color: var(--cor-secundaria);
+font-size: 13px;
+}
+
+/* A nota informativa utiliza um tamanho
+de letra reduzido para não competir
+visualmente com os produtos. */
+
+.nota-academica {
+color: var(--cor-secundaria);
+font-size: 11px;
+margin: 12px 0 0;
+}
+
+/* 14. CAMPANHA PROMOCIONAL */
+
+/* A promoção apresenta uma campanha
+com um texto e um círculo de desconto.
+O Flexbox distribui estes elementos
+horizontalmente e mantém o alinhamento.
+O fundo utiliza uma cor diferente
+para destacar esta área da página. */
+
+.promocao {
+width: min(92%, 1280px);
+margin: 10px auto 45px;
+padding: 35px 45px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 35px;
+background-color: var(--cor-promocao);
+border-radius: 18px;
+transition: background-color 0.5s ease;
+}
+
+/* A largura máxima do conteúdo
+mantém o texto organizado e evita
+linhas demasiado compridas. */
+
+.promocao-conteudo {
+max-width: 650px;
+}
+
+/* A etiqueta identifica a campanha.
+O tamanho reduzido e o espaçamento
+entre letras criam uma diferença
+em relação ao título principal. */
+
+.promocao-etiqueta {
+color: var(--cor-destaque);
+font-size: 12px;
+font-weight: bold;
+letter-spacing: 2px;
+margin: 0 0 10px;
+}
+
+/* O título utiliza um tamanho de letra
+adaptável através da função clamp. */
+
+.promocao h2 {
+font-size: clamp(28px, 3vw, 40px);
+line-height: 1.2;
+margin: 0 0 12px;
+}
+
+/* A descrição apresenta as informações
+principais da campanha com uma cor
+secundária para facilitar a leitura. */
+
+.promocao-conteudo > p:not(.promocao-etiqueta) {
+color: var(--cor-secundaria);
+font-size: 16px;
+margin: 0 0 18px;
+}
+
+/* O texto pequeno apresenta informações
+adicionais sobre a campanha. */
+
+.promocao small {
+display: block;
+margin-top: 12px;
+color: var(--cor-secundaria);
+font-size: 11px;
+}
+
+/* O círculo apresenta o valor do desconto.
+O border-radius: 50% cria a forma circular.
+O Flexbox centraliza o número e o texto.
+A rotação dá um efeito visual mais dinâmico. */
+
+.promocao-destaque {
+width: 170px;
+height: 170px;
+flex-shrink: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+border-radius: 50%;
+background-color: var(--cor-destaque);
+color: #ffffff;
+transform: rotate(8deg);
+transition: transform 0.4s ease;
+}
+
+/* Quando o rato passa sobre o círculo,
+este regressa à posição direita
+e aumenta ligeiramente de tamanho. */
+
+.promocao-destaque:hover {
+transform: rotate(0deg) scale(1.05);
+}
+
+/* O valor do desconto utiliza uma letra
+grande para ser facilmente identificado. */
+
+.promocao-destaque span {
+font-size: 48px;
+font-weight: bold;
+line-height: 1;
+}
+
+/* O texto abaixo do desconto utiliza
+letras pequenas e espaçamento adicional
+para completar a apresentação do círculo. */
+
+.promocao-destaque p {
+font-size: 12px;
+font-weight: bold;
+letter-spacing: 1px;
+margin: 6px 0 0;
+}
+
+/* 15. RODAPÉ */
+
+/* O rodapé apresenta as informações finais
+do website.
+A linha superior separa esta área
+do restante conteúdo da página. */
+
+.rodape {
+border-top: 1px solid var(--cor-contorno);
+padding: 28px 0;
+background-color: var(--cor-superficie);
+transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+/* A largura do conteúdo acompanha
+o alinhamento das restantes secções. */
+
+.footer-conteudo {
+width: min(92%, 1280px);
+margin: 0 auto;
+}
+
+/* Os textos do rodapé utilizam uma cor
+secundária e um tamanho mais pequeno
+para manter uma aparência discreta. */
+
+.footer-conteudo p {
+color: var(--cor-secundaria);
+font-size: 13px;
+margin: 6px 0;
+}
+
+/* 16. RESPONSIVIDADE - TABLETS */
+
+/* As media queries permitem adaptar
+o website a diferentes tamanhos de ecrã.
+Em resoluções até 900px, alguns espaços
+e dimensões são reduzidos para aproveitar
+melhor a área disponível. */
+
+@media (max-width: 900px) {
+
+/* Espaçamento entre os links do menu */
+
+.menu {
+gap: 16px;
+}
+
+/* Redução do tamanho do título inicial */
+
+.hero h1 {
+font-size: clamp(38px, 5vw, 54px);
+}
+
+/* Ajuste da imagem decorativa */
+
+.hero-visual {
+max-width: 500px;
+}
+
+/* Posicionamento do candeeiro */
+
+.candeeiro {
+right: 12%;
+}
+
+/* Altura das imagens dos produtos */
+
+.produto-imagem {
+height: 200px;
+}
+
+/* Espaçamento interior da promoção */
+
+.promocao {
+padding: 30px;
+}
+
+}
+
+/* 17. RESPONSIVIDADE - TELEMÓVEIS */
+
+/* Em ecrãs até 768px, os elementos
+passam a ocupar menos espaço horizontal.
+O menu, as categorias e a promoção
+são organizados verticalmente para facilitar
+a navegação em dispositivos móveis.
+Na secção inicial, o texto aparece
+por cima da imagem decorativa. */
+
+@media (max-width: 768px) {
+
+/* O cabeçalho passa a apresentar
+os elementos uns por baixo dos outros. */
+
+.navegacao {
+flex-direction: column;
+gap: 12px;
+}
+
+/* Os links do menu podem ocupar
+mais do que uma linha. */
+
+.menu {
+flex-wrap: wrap;
+justify-content: center;
+gap: 12px 18px;
+}
+
+/* A secção inicial apresenta o conteúdo
+na vertical e reserva espaço superior
+para o candeeiro suspenso. */
+
+.hero {
+min-height: auto;
+padding: 170px 5% 0;
+flex-direction: column;
+align-items: flex-start;
+gap: 15px;
+}
+
+/* O texto passa a ocupar a largura disponível */
+
+.hero-conteudo {
+flex: none;
+max-width: 100%;
+padding-bottom: 0;
+}
+
+/* Ajuste do tamanho e do espaçamento
+das letras do título principal. */
+
+.hero h1 {
+font-size: clamp(40px, 9vw, 52px);
+letter-spacing: -1px;
+}
+
+/* A imagem ocupa a largura disponível
+e fica centrada abaixo do texto. */
+
+.hero-visual {
+flex: none;
+width: 100%;
+max-width: 540px;
+align-self: center;
+}
+
+/* O candeeiro é reduzido para não ocupar
+demasiado espaço no ecrã do telemóvel.
+O transform-origin define o ponto
+a partir do qual é feita a redução. */
+
+.candeeiro {
+right: 8%;
+transform: scale(0.65);
+transform-origin: top right;
+}
+
+/* As categorias passam a ser apresentadas
+verticalmente através do flex-direction. */
+
+.categorias-grid {
+flex-direction: column;
+}
+
+/* Os cartões mantêm uma largura normal
+sem a expansão horizontal do Flexbox. */
+
+.categoria-card,
+.categoria-card:hover,
+.categoria-card:focus-visible {
+flex: none;
+}
+
+/* Altura das imagens das categorias */
+
+.categoria-imagem {
+height: 220px;
+}
+
+/* Altura mínima do conteúdo dos cartões */
+
+.categoria-conteudo {
+min-height: 110px;
+}
+
+/* Os links das categorias ficam visíveis
+porque nos dispositivos táteis não existe
+a mesma interação hover do computador. */
+
+.categoria-link {
+opacity: 1;
+transform: none;
+}
+
+/* O CSS Grid apresenta os produtos
+em duas colunas para aproveitar
+a largura disponível no telemóvel. */
+
+.produtos-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 18px;
+}
+
+/* Altura das imagens dos produtos */
+
+.produto-imagem {
+height: 180px;
+}
+
+/* A promoção passa a apresentar
+o texto e o círculo verticalmente. */
+
+.promocao {
+padding: 30px 25px;
+flex-direction: column;
+align-items: flex-start;
+}
+
+/* O círculo do desconto fica mais pequeno
+e é centrado dentro da promoção. */
+
+.promocao-destaque {
+width: 135px;
+height: 135px;
+align-self: center;
+}
+
+/* Tamanho do número do desconto */
+
+.promocao-destaque span {
+font-size: 38px;
+}
+
+}
+
+/* 18. RESPONSIVIDADE - ECRÃS PEQUENOS */
+
+/* Em ecrãs até 480px, os produtos
+passam a ocupar uma única coluna.
+Esta organização permite apresentar
+as imagens e os textos com mais espaço. */
+
+@media (max-width: 480px) {
+
+/* O título mantém um tamanho adequado
+à largura dos telemóveis mais pequenos. */
+
+.hero h1 {
+font-size: 40px;
+}
+
+/* A descrição ocupa a largura disponível */
+
+.hero-descricao {
+font-size: 15px;
+}
+
+/* A imagem adapta-se ao espaço do ecrã */
+
+.hero-visual {
+width: 100%;
+}
+
+/* Produtos organizados numa coluna */
+
+.produtos-grid {
+grid-template-columns: 1fr;
+gap: 22px;
+}
+
+/* Altura das imagens dos produtos */
+
+.produto-imagem {
+height: 230px;
+}
+
+/* Espaçamento das informações dos produtos */
+
+.produto-conteudo {
+padding: 12px 2px;
+}
+
+}
+
+/* 19. ACESSIBILIDADE */
+
+/* O focus-visible apresenta um contorno
+nos links e botões quando o utilizador
+navega através do teclado.
+Isto permite identificar facilmente
+o elemento que está selecionado. */
+
+a:focus-visible,
+button:focus-visible {
+outline: 3px solid var(--cor-destaque);
+outline-offset: 4px;
+}
+
+/* A preferência de movimento reduzido
+respeita as definições de acessibilidade
+do dispositivo do utilizador.
+Quando esta opção está ativa,
+as animações e transições são desativadas
+para evitar movimentos desnecessários. */
+
+@media (prefers-reduced-motion: reduce) {
+
+html {
+scroll-behavior: auto;
+}
+
+*,
+*::before,
+*::after {
+transition: none !important;
+animation: none !important;
+}
+
+}
+/* Ajustar o tamanho do logótipo */
+.logo-note {
+    width: 140px;
+    height: auto;
+    display: block;
+}
+
+/* Ajustar o espaçamento da navegação */
+.navegacao {
+    padding: 15px 0;
+}
